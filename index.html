@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="calculator">
+    <div class="display">
+        <div class="mode">Scientific</div>
+        <div id="display" class="result">0</div>
+    </div>
+
+    <div class="buttons-grid">
+        <div class="top-row">
+            <span>DEG</span>
+            <span>F-E</span>
+        </div>
+
+        <button class="btn-gray">Trigonometry ▾</button>
+        <button class="btn-gray">Function ▾</button>
+
+        <div class="grid">
+            <button>2<sup>nd</sup></button>
+            <button onclick="appendConstant('pi')">π</button>
+            <button onclick="appendConstant('e')">e</button>
+            <button class="btn-clear" onclick="clearDisplay()">C</button>
+            <button onclick="deleteLast()">⌫</button>
+
+            <button onclick="square()">x²</button>
+            <button onclick="fraction()">1/x</button>
+            <button onclick="abs()">|x|</button>
+            <button>exp</button>
+            <button>mod</button>
+
+            <button onclick="sqrt()">²√x</button>
+            <button>(</button>
+            <button>)</button>
+            <button>n!</button>
+            <button class="btn-op" onclick="handleOperator('/')">÷</button>
+
+            <button>x<sup>y</sup></button>
+            <button class="num" onclick="appendNumber('7')">7</button>
+            <button class="num" onclick="appendNumber('8')">8</button>
+            <button class="num" onclick="appendNumber('9')">9</button>
+            <button class="btn-op" onclick="handleOperator('*')">×</button>
+
+            <button>10<sup>x</sup></button>
+            <button class="num" onclick="appendNumber('4')">4</button>
+            <button class="num" onclick="appendNumber('5')">5</button>
+            <button class="num" onclick="appendNumber('6')">6</button>
+            <button class="btn-op" onclick="handleOperator('-')">-</button>
+
+            <button>log</button>
+            <button class="num" onclick="appendNumber('1')">1</button>
+            <button class="num" onclick="appendNumber('2')">2</button>
+            <button class="num" onclick="appendNumber('3')">3</button>
+            <button class="btn-op" onclick="handleOperator('+')">+</button>
+
+            <button>ln</button>
+            <button>+/-</button>
+            <button class="num" onclick="appendNumber('0')">0</button>
+            <button onclick="appendNumber('.')">.</button>
+            <button class="btn-equal" onclick="calculate()">=</button>
+        </div>
+    </div>
+</div>
+
+   <script src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+const display = document.getElementById("display");
+let firstNumber = null;
+let operator = null;
+let waitingForSecondNumber = false;
+
+const appendNumber = (number) => {
+    if (waitingForSecondNumber === true) {
+        display.innerText = number;
+        waitingForSecondNumber = false;
+    } else {
+    if (display.innerText === "0") {
+        display.innerText = number;
+    }
+    else {
+        display.innerText += number;
+    }
+    }
+}
+
+const clearDisplay = () => {
+    display.innerText = "0"
+}
+
+const deleteLast = () => {
+    if (display.innerText.length > 1) {
+        display.innerText = display.innerText.slice(0, -1);
+    }
+    else {
+        display.innerText = "0";
+    }
+}
+
+const handleOperator = (nextOperator) => {
+    const inputValue = parseFloat(display.innerText);
+    if (firstNumber === null) {
+        firstNumber = inputValue;
+    }
+    operator = nextOperator;
+    waitingForSecondNumber = true;
+}
+
+const calculate = () => {
+    if (operator === null) return;
+    const secondValue = parseFloat(display.innerText);
+    let result = 0;
+    if (operator === '+') {
+        result = firstNumber + secondValue;
+    } else if (operator === '-') {
+        result = firstNumber - secondValue;
+    } else if (operator === '*') {
+        result = firstNumber * secondValue;
+    } else if (operator === '/') {
+        result = firstNumber / secondValue;
+    }
+    display.innerText = result;
+    firstNumber = null;
+    operator = null;
+    waitingForSecondNumber = false;
+}
+    
+const square = () => {
+    const currentValue = parseFloat(display.innerText);
+    display.innerText = Math.pow(currentValue, 2);
+    waitingForSecondNumber = true;
+}
+
+const sqrt = () => {
+    const currentValue = parseFloat(display.innerText);
+    if (currentValue < 0) {
+        display.innerText = "Invalid input";
+    }
+    else {
+        display.innerText = Math.sqrt(currentValue);
+    }
+    waitingForSecondNumber = true;
+}
+
+const fraction = () => {
+    const currentValue = parseFloat(display.innerText);
+    if (currentValue === 0) {
+        display.innerText = "Cannot divide by zero";
+    } else {
+        display.innerText = 1 / currentValue;
+    }
+    waitingForSecondNumber = true;
+}
+
+const abs = () => {
+    const currentValue = parseFloat(display.innerText);
+    display.innerText = Math.abs(currentValue);
+    waitingForSecondNumber = true;
+}
+
+const appendConstant = (constant) => {
+    if (constant === 'pi') {
+        display.innerText = Math.PI;
+    } else if (constant === 'e') {
+        display.innerText = Math.E;
+    }
+    waitingForSecondNumber = true;
+}

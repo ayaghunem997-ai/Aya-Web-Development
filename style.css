@@ -1,0 +1,73 @@
+body {
+    background-color: #f0f0f0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.calculator {
+    background: rgba(230, 230, 230, 0.8);
+    backdrop-filter: blur(10px);
+    width: 320px;
+    border: 1px solid #ccc;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    padding: 10px;
+}
+
+.display {
+    text-align: right;
+    padding: 20px 10px;
+}
+
+.mode { font-size: 0.9em; color: #555; text-align: left; margin-bottom: 10px;}
+
+.result {
+    font-size: 2.5em;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.top-row {
+    display: flex;
+    gap: 20px;
+    font-size: 0.8em;
+    margin-bottom: 15px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
+}
+
+button {
+    height: 45px;
+    border: none;
+    background: rgba(255, 255, 255, 0.5);
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover { background: #d0d0d0; }
+
+.num { background: #fff; font-weight: bold; }
+
+.btn-op { background: #f9f9f9; font-size: 1.2em; }
+
+.btn-equal {
+    background: #004578;
+    color: white;
+}
+
+.btn-equal:hover { background: #005a9e; }
+
+.btn-gray {
+    grid-column: span 2.5; /* لعمل أزرار القوائم المنسدلة */
+    background: transparent;
+    text-align: left;
+    font-size: 0.85em;
+}
