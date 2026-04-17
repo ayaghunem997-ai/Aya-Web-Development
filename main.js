@@ -52,6 +52,11 @@ const calculate = () => {
     } else if (operator === '/') {
         result = firstNumber / secondValue;
     }
+    else if (operator === 'pow') {
+        result = Math.pow(firstNumber, secondValue);
+    } else if (operator === 'mod') {
+        result = firstNumber % secondValue;
+    }
     display.innerText = result;
     firstNumber = null;
     operator = null;

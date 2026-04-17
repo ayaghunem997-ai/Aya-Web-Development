@@ -34,7 +34,7 @@
             <button onclick="fraction()">1/x</button>
             <button onclick="abs()">|x|</button>
             <button>exp</button>
-            <button>mod</button>
+            <button onclick="handleOperator('mod')">mod</button>
 
             <button onclick="sqrt()">²√x</button>
             <button>(</button>
@@ -42,7 +42,7 @@
             <button>n!</button>
             <button class="btn-op" onclick="handleOperator('/')">÷</button>
 
-            <button>x<sup>y</sup></button>
+            <button onclick="handleOperator('pow')">x<sup>y</sup></button>
             <button class="num" onclick="appendNumber('7')">7</button>
             <button class="num" onclick="appendNumber('8')">8</button>
             <button class="num" onclick="appendNumber('9')">9</button>
