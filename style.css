@@ -67,6 +67,7 @@ button:hover { background: #d0d0d0; }
 .btn-equal {
     background: #004578;
     color: white;
+    grid-column: span 2;
 }
 
 .btn-equal:hover { background: #005a9e; }

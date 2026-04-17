@@ -171,3 +171,12 @@ const powerOfTen = () => {
     display.innerText = Math.pow(10, currentValue);
     waitingForSecondNumber = true;
 }
+
+const appendExp = () => { 
+    if (display.innerText === "0") {
+        display.innerText = "0.e+";
+    }  
+    else if (!display.innerText.includes('e')) {
+        display.innerText += 'e+';
+    }
+}
