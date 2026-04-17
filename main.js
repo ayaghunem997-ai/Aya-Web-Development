@@ -145,7 +145,7 @@ const ln = () => {
 const factorial = () => {
     let n = parseFloat(display.innerText);
     if (n < 0) {
-        display.innerText = "Error";
+        display.innerText = "Invalid input";
         return;
     }
     if (n === 0 || n === 1) {
@@ -158,5 +158,16 @@ const factorial = () => {
         result *= i;
     }
     display.innerText = result;
+    waitingForSecondNumber = true;
+}
+
+const toggleSign = () => {
+    let currentValue = parseFloat(display.innerText);
+    display.innerText = currentValue * -1;
+}
+
+const powerOfTen = () => {
+    let currentValue = parseFloat(display.innerText);
+    display.innerText = Math.pow(10, currentValue);
     waitingForSecondNumber = true;
 }
