@@ -15,13 +15,6 @@
     </div>
 
     <div class="buttons-grid">
-        <div class="top-row">
-            <span>DEG</span>
-            <span>F-E</span>
-        </div>
-
-        <button class="btn-gray">Trigonometry ▾</button>
-        <button class="btn-gray">Function ▾</button>
 
         <div class="grid">
             <button onclick="appendConstant('pi')">π</button>
@@ -36,8 +29,8 @@
             <button onclick="handleOperator('mod')">mod</button>
 
             <button onclick="sqrt()">²√x</button>
-            <button>(</button>
-            <button>)</button>
+            <button onclick="appendParenthesis('(')">(</button>
+            <button onclick="appendParenthesis(')')">)</button>
             <button onclick="factorial()">n!</button>
             <button class="btn-op" onclick="handleOperator('/')">÷</button>
 

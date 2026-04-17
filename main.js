@@ -36,32 +36,31 @@ const handleOperator = (nextOperator) => {
         firstNumber = inputValue;
     }
     operator = nextOperator;
-    waitingForSecondNumber = true;
+    waitingForSecondNumber = false;
+    display.innerText += nextOperator;
 }
 
 const calculate = () => {
     if (operator === null) return;
     const secondValue = parseFloat(display.innerText);
-    let result = 0;
-    if (operator === '+') {
-        result = firstNumber + secondValue;
-    } else if (operator === '-') {
-        result = firstNumber - secondValue;
-    } else if (operator === '*') {
-        result = firstNumber * secondValue;
-    } else if (operator === '/') {
-        result = firstNumber / secondValue;
+
+    let currentText = display.innerText;
+
+    if (!areBracketsBalanced(currentText)) {
+        display.innerText = "Error: Brackets";
+        return;
     }
-    else if (operator === 'pow') {
-        result = Math.pow(firstNumber, secondValue);
-    } else if (operator === 'mod') {
-        result = firstNumber % secondValue;
+
+    try {
+        const finalEquation = prepareEquation(currentText); 
+        const result = eval(finalEquation);
+        
+        display.innerText = result;
+        waitingForSecondNumber = true; 
+    } catch (e) {
+        display.innerText = "Error";
     }
-    display.innerText = result;
-    firstNumber = null;
-    operator = null;
-    waitingForSecondNumber = false;
-}
+};
     
 const square = () => {
     const currentValue = parseFloat(display.innerText);
@@ -180,3 +179,21 @@ const appendExp = () => {
         display.innerText += 'e+';
     }
 }
+
+const appendParenthesis = (p) => {
+    if (display.innerText === '0') {
+        display.innerText = p;
+    } else {
+        display.innerText += p;
+    }
+}
+
+const prepareEquation = (rawEquation) => {
+    return rawEquation.replaceAll('×', '*').replaceAll('÷', '/');
+};
+
+const areBracketsBalanced = (equation) => {
+    const openBrackets = equation.split('(').length - 1;
+    const closeBrackets = equation.split(')').length - 1;
+    return openBrackets === closeBrackets;
+};

@@ -36,13 +36,6 @@ body {
     align-items: center;
 }
 
-.top-row {
-    display: flex;
-    gap: 20px;
-    font-size: 0.8em;
-    margin-bottom: 15px;
-}
-
 .grid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -71,10 +64,3 @@ button:hover { background: #d0d0d0; }
 }
 
 .btn-equal:hover { background: #005a9e; }
-
-.btn-gray {
-    grid-column: span 2.5;
-    background: transparent;
-    text-align: left;
-    font-size: 0.85em;
-}
