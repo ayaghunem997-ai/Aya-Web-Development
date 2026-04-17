@@ -121,3 +121,23 @@ const observer = new MutationObserver(() => {
     adjustFontSize();
 });
 observer.observe(display, { childList: true, characterData: true, subtree: true });
+
+const log = () => {
+    const currentValue = parseFloat(display.innerText);
+    if (currentValue <= 0) {
+        display.innerText = "Invalid input";
+    } else {
+        display.innerText = Math.log10(currentValue);
+    }
+    waitingForSecondNumber = true;
+}
+
+const ln = () => {
+    const currentValue = parseFloat(display.innerText);
+    if (currentValue <= 0) {
+        display.innerText = "Invalid input";
+    } else {
+        display.innerText = Math.log(currentValue);
+    }
+    waitingForSecondNumber = true;
+}
