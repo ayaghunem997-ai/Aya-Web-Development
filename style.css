@@ -28,6 +28,12 @@ body {
     font-size: 2.5em;
     font-weight: bold;
     margin-bottom: 20px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: clip; 
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
 }
 
 .top-row {
@@ -66,7 +72,7 @@ button:hover { background: #d0d0d0; }
 .btn-equal:hover { background: #005a9e; }
 
 .btn-gray {
-    grid-column: span 2.5; /* لعمل أزرار القوائم المنسدلة */
+    grid-column: span 2.5;
     background: transparent;
     text-align: left;
     font-size: 0.85em;

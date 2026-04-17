@@ -99,3 +99,20 @@ const appendConstant = (constant) => {
     }
     waitingForSecondNumber = true;
 }
+
+const adjustFontSize = () => {
+    const length = display.innerText.length;
+    
+    if (length > 15) {
+        display.style.fontSize = "1.2em";
+    } else if (length > 10) {
+        display.style.fontSize = "1.7em";
+    } else {
+        display.style.fontSize = "2.5em";
+    }
+}
+
+const observer = new MutationObserver(() => {
+    adjustFontSize();
+});
+observer.observe(display, { childList: true, characterData: true, subtree: true });
