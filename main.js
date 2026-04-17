@@ -141,3 +141,22 @@ const ln = () => {
     }
     waitingForSecondNumber = true;
 }
+
+const factorial = () => {
+    let n = parseFloat(display.innerText);
+    if (n < 0) {
+        display.innerText = "Error";
+        return;
+    }
+    if (n === 0 || n === 1) {
+        display.innerText = "1";
+        return;
+    }
+    
+    let result = 1;
+    for (let i = n; i > 1; i--) {
+        result *= i;
+    }
+    display.innerText = result;
+    waitingForSecondNumber = true;
+}
