@@ -41,9 +41,6 @@ const handleOperator = (nextOperator) => {
 }
 
 const calculate = () => {
-    if (operator === null) return;
-    const secondValue = parseFloat(display.innerText);
-
     let currentText = display.innerText;
 
     if (!areBracketsBalanced(currentText)) {
@@ -58,7 +55,7 @@ const calculate = () => {
         display.innerText = result;
         waitingForSecondNumber = true; 
     } catch (e) {
-        display.innerText = "Error";
+        display.innerText = "Invalid input";
     }
 };
     
@@ -189,7 +186,10 @@ const appendParenthesis = (p) => {
 }
 
 const prepareEquation = (rawEquation) => {
-    return rawEquation.replaceAll('×', '*').replaceAll('÷', '/');
+    return rawEquation.replaceAll('×', '*')
+    .replaceAll('÷', '/')
+    .replaceAll('mod', '%')
+    .replaceAll('pow', '**');
 };
 
 const areBracketsBalanced = (equation) => {
